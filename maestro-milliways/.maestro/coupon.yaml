@@ -1,0 +1,35 @@
+appId: com.mobilenext.Milliways
+name: Only the MARVIN coupon gives a discount
+env:
+  UNKNOWN_COUPON: ZAPHOD
+  COUPON: MARVIN
+---
+- runFlow: subflows/open-menu.yaml
+- runFlow:
+    file: subflows/add-dish.yaml
+    env:
+      DISH: Ameglian Major Cow
+- tapOn: View Order.*
+
+- tapOn: Coupon code
+- inputText: ${UNKNOWN_COUPON}
+# The Return key closes the keyboard, so that it does not cover the Apply button.
+- pressKey: Enter
+- tapOn: Apply
+- extendedWaitUntil:
+    visible: Invalid coupon code
+    timeout: 15000
+- assertNotVisible: Coupon ${UNKNOWN_COUPON}
+
+- tapOn: Coupon code
+- eraseText
+- inputText: ${COUPON}
+# The Return key closes the keyboard, so that it does not cover the Apply button.
+- pressKey: Enter
+- tapOn: Apply
+- extendedWaitUntil:
+    visible: Coupon ${COUPON}
+    timeout: 15000
+- assertVisible: -₭20.00
+- assertVisible: ₭15.00
+- assertNotVisible: Apply

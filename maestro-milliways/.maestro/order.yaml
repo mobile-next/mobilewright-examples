@@ -1,0 +1,25 @@
+appId: com.mobilenext.Milliways
+name: Order a meal and get it delivered
+tags:
+  - smoke
+---
+- runFlow: subflows/open-menu.yaml
+- runFlow:
+    file: subflows/add-dish.yaml
+    env:
+      DISH: Ameglian Major Cow
+- runFlow:
+    file: subflows/add-dish.yaml
+    env:
+      DISH: Coffee
+- assertVisible: View Order, 2 items, ₭39.50
+- tapOn: View Order.*
+- assertVisible: Your Order
+- tapOn: Place Order
+- extendedWaitUntil:
+    visible: Your Ameglian Major Cow is on its way!
+    timeout: 10000
+- assertVisible: .*minutes for delivery
+- takeScreenshot: delivery
+- tapOn: Close
+- assertVisible: Welcome to Milliways

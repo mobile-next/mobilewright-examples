@@ -1,0 +1,4 @@
+node_modules/
+test-results/
+mobilewright-report/
+.mobilewright-cli/
