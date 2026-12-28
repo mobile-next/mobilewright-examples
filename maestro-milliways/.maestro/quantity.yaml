@@ -1,0 +1,22 @@
+appId: com.mobilenext.Milliways
+name: Quantity multiplies the price
+---
+- runFlow: subflows/open-menu.yaml
+- tapOn: Quantum Shrimp Cascade
+- tapOn:
+    id: quantity-decrease
+- copyTextFrom:
+    id: quantity-value
+- assertTrue: ${maestro.copiedText == '1'}
+- repeat:
+    times: 2
+    commands:
+      - tapOn:
+          id: quantity-increase
+- assertVisible:
+    id: quantity-value
+    text: "3"
+- tapOn: Add to Order
+- tapOn: View Order.*
+- assertVisible: 3 × ₭38.00
+- assertVisible: ₭114.00

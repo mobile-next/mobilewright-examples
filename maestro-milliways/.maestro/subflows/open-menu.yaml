@@ -1,0 +1,6 @@
+# Starts the app again and opens the menu.
+appId: com.mobilenext.Milliways
+---
+- launchApp
+- tapOn: New Order
+- assertVisible: MAIN DISHES

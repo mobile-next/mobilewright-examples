@@ -1,0 +1,20 @@
+appId: com.mobilenext.Milliways
+name: The nearest restaurant follows the location
+---
+- launchApp:
+    clearState: true
+    permissions:
+      location: always
+- setLocation:
+    latitude: 51.5074
+    longitude: -0.1278
+- tapOn:
+    id: person.circle
+- tapOn:
+    id: find-restaurant
+- tapOn:
+    id: use-my-location
+- assertVisible:
+    id: nearest-name
+    text: Milliways London
+- assertVisible: Less than 1 km away

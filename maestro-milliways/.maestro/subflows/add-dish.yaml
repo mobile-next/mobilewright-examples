@@ -1,0 +1,9 @@
+# Adds one dish from the menu to the order. Set DISH to the name of the dish.
+appId: com.mobilenext.Milliways
+---
+- scrollUntilVisible:
+    element: ${DISH}
+    direction: DOWN
+- tapOn: ${DISH}
+- tapOn: Add to Order
+- assertVisible: View Order.*

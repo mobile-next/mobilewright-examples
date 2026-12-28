@@ -1,0 +1,18 @@
+appId: com.mobilenext.Milliways
+name: Dark Matter Martini needs an age check
+env:
+  DISH: Dark Matter Martini
+---
+- runFlow: subflows/open-menu.yaml
+- scrollUntilVisible:
+    element: ${DISH}
+    direction: DOWN
+- tapOn: ${DISH}
+- tapOn: Add to Order
+- assertVisible: You must be 18 or older to order a Dark Matter Martini
+- tapOn: Cancel
+- assertNotVisible: View Order.*
+
+- tapOn: Add to Order
+- tapOn: I'm 18 or older
+- assertVisible: View Order, 1 items, ₭5.75
